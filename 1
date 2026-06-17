@@ -1,1 +1,17 @@
-uuid_in((md5(((random())::text || (clock_timestamp())::text)))::cstring)
+DepsGr:=Gr;
+
+part1 := @text(@Elements(DepsGr))+ "\\" + 
+@Trim(@If(listofoff="";"";@If(listofoff=">";"";@ReplaceSubstring(listofoff;">";"")))) + "\\" + Gr ;
+
+part2 := FNumber;
+
+ var1:=@if(DepsGr="";"";@left(DepsGr;0)+"1");
+var2:=@if(var1=""|@elements(var1)=1;"";@Subset(var1;@Elements(var1)-1));
+varianti:=@trim(var2:"2"); 
+num0:=@If(IsDelete="1";"Удален("+@Text(MNumber)+")";@Text(MNumber))+"-"+@Text(FNumber);
+var3:=@if(DepsGr="";"";@left(DepsGr;0)+"#");
+num1:=@if(var3=""|@elements(var3)=1;"";@Subset(var3;@Elements(var3)-1));
+
+part3 := @trim(num1:num0);
+
+MNumber + "|" + part1 + "|" + part2 + "|" + part3
