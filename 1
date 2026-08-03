@@ -1,11 +1,8 @@
-delete from "MainInfo" WHERE "ID" in (
-select "MainID" from "Employees" WHERE "NotesName" is null and LOWER("Login") in (
-select x.login from (SELECT LOWER("Login") as login, count(*) as c FROM "Employees" WHERE not("Login" is null) group by LOWER("Login")) x, "Employees" e 
-WHERE x.c > 1 and x.login = LOWER(e."Login") AND not(e."NotesName" is null)
-)
-);
-delete from "MainInfo" WHERE "ID" in(
-'27B416DA405902C8432583DF00311653','67503F888160153A43258455002702CE','CF582095262F3AFB43258497003205D5','DFF7A19778D1B10C432586E1002CECBA','7936CE1696F24A8D43258331002851B1','BC4DF45D8DD39F504325863E0023079D'
-);
+@If(@IsUnavailable(TrusteeOrgs_DocId);""; @Replace(TrusteeOrgs_DocId;"";TrusteeAll_Name))
 
-delete from "Deputies" where "UnidTo" in (select "UNID" from "DeletedEmployee");
+@If(@IsUnavailable(TrusteePeople_DocId);""; @Replace(TrusteePeople_Name; ""; TrusteeAll_Name))
+
+
+@If(@Trim(Trustee_Beard) = "" & @Trim(Trustee_Name + TrusteeAll_Name) = ""; @Return(""); "");
+@Replace(@Word(Trustee_Beard;"%";4);"";"00000000000000000000000000000000") + "|" + @Replace(Trustee_Name; ""; TrusteeAll_Name) + "|" + Trustee_Post + "|" + Trustee_Dep;
+
