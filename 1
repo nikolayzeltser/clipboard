@@ -1,8 +1,3 @@
-@If(@IsUnavailable(TrusteeOrgs_DocId);""; @Replace(TrusteeOrgs_DocId;"";TrusteeAll_Name))
+InventoryNumber
 
-@If(@IsUnavailable(TrusteePeople_DocId);""; @Replace(TrusteePeople_Name; ""; TrusteeAll_Name))
-
-
-@If(@Trim(Trustee_Beard) = "" & @Trim(Trustee_Name + TrusteeAll_Name) = ""; @Return(""); "");
-@Replace(@Word(Trustee_Beard;"%";4);"";"00000000000000000000000000000000") + "|" + @Replace(Trustee_Name; ""; TrusteeAll_Name) + "|" + Trustee_Post + "|" + Trustee_Dep;
-
+@Right(@Replace(Inventory_Added;"";Inventory_BelongToFile);"%");
