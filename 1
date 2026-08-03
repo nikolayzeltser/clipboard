@@ -1,3 +1,5 @@
-InventoryNumber
-
-@Right(@Replace(Inventory_Added;"";Inventory_BelongToFile);"%");
+@If(State = "Template":"Project" | SendToSign="1"; "Проект";
+isarch = "1"; "Не действует";
+State = "Delay":"Active"; "Действует";
+State = "Closed"; "Не действует";
+State )
