@@ -1,1 +1,1 @@
-Form = "Input":"InputMain" & RDate != "" & @Year(RDate) >= 2013 & !(RNumber = "" & (VisaProc="1" | RDate < [01/01/2026]))
+SELECT "Registration", COUNT(*) FROM "OutgoingDocuments" LEFT JOIN "MainInfo" ON "Registration" = "MainInfo"."UNID" WHERE "MainInfo"."ID" IS NULL GROUP BY "Registration"
