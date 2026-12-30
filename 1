@@ -1,5 +1,11 @@
-Карточек  | UNID компании  
-209       | c4475a16-77b2-aa4a-4325-8a5a002d8b08  
-96        | d269272e-9795-5b1c-4325-8b5600258c6b  
-23        | 6ca72181-ae9a-2af0-4325-8c4c003a437c  
-17        | a8d723f3-ce73-3eff-4325-8b71003176f6
+ALTER TABLE public."Resolutions"
+ADD COLUMN "S1" uuid;
+@Word(S1;"%";4)
+@Word(IDSUPERIOR;"%";4)
+ALTER TABLE public."Contracts"
+ADD COLUMN "Signer" uuid;
+@Word(IDSign; "%"; 4)
+
+v := @If(tmp_shortname != ""; tmp_shortname; @DBLookup("":"";"":"";"(People2)";NotesName;"tmp_shortname";[FailSilent]) );
+@If(@IsError(v);"e";v)
+
